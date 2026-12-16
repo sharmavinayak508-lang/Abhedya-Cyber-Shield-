@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07111f;color:#e7eefc}
+a{color:#4fd1c5}.center{min-height:100vh;display:grid;place-items:center}
+.auth-card{max-width:420px;margin:8vh auto;background:#0f1d31;padding:32px;border-radius:18px;border:1px solid #1e3555}
+.auth-card h1{font-size:1.5rem;margin-top:0}input{width:100%;padding:12px;margin:8px 0;border-radius:9px;border:1px solid #294467;background:#0a1626;color:#fff}
+button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:9px;background:#18b7a0;color:#04120f;font-weight:700;cursor:pointer}
+button.secondary{background:#203a5c;color:#dbeafe}button.ghost{width:auto;background:transparent;color:#9fb3d1;border:1px solid #2b4669}
+.notice{color:#fbbf24;font-size:.85rem}.shell{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #1e3555}
+.pill{margin-left:10px;font-size:.7rem;text-transform:uppercase;background:#123b36;color:#5eead4;padding:4px 8px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stats div{background:#0f1d31;padding:18px;border-radius:12px;border:1px solid #1e3555}
+.stats span{display:block;color:#8fa7c5;font-size:.8rem}.stats b{font-size:1.8rem}.panel{background:#0f1d31;padding:20px;border-radius:14px;border:1px solid #1e3555}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.task{background:#0a1626;padding:14px;border-radius:10px;border:1px solid #1e3555}
+.task-top{display:flex;justify-content:space-between;gap:8px}.task h3{margin:0;font-size:1rem}.badge{font-size:.65rem;padding:3px 7px;border-radius:99px;background:#3b2f12;color:#fcd34d}
+.badge.completed{background:#123b2a;color:#6ee7b7}.task button{width:auto;font-size:.8rem;padding:8px 10px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:9px;border:1px solid #294467;background:#0a1626;color:#fff;font:inherit}textarea{min-height:90px}

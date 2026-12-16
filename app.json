@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Cyber Shield",
+    "slug": "cyber-shield",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Cyber Shield shares your work location with your admin while you are on duty.",
+          "locationWhenInUsePermission": "Cyber Shield uses your location to show you on the team map.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.yourcompany.cybershield",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.yourcompany.cybershield",
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "fetch"]
+      }
+    }
+  }
+}

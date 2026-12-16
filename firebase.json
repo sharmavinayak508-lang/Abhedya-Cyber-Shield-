@@ -1,0 +1,18 @@
+{
+  "firestore": {
+    "rules": "web/firestore.rules"
+  },
+  "storage": {
+    "rules": "web/storage.rules"
+  },
+  "functions": {
+    "source": "web/functions",
+    "codebase": "default",
+    "ignore": ["node_modules", ".git", "*.log"]
+  },
+  "hosting": {
+    "public": "web/dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  }
+}

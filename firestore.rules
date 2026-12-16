@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function role() { return request.auth.token.role; }
+    function isSuper() { return signedIn() && role() == 'super_admin'; }
+    function isAdmin() { return signedIn() && (role() == 'admin' || role() == 'super_admin'); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == 'employee'
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if signedIn() && (
+        (request.auth.uid == uid
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.email == resource.data.email)
+        || isSuper()
+      );
+      allow delete: if isSuper();
+    }
+
+    match /tasks/{taskId} {
+      allow read: if signedIn() && (isAdmin() || resource.data.assignedTo == request.auth.uid);
+      allow create, update, delete: if isAdmin();
+      allow update: if signedIn() && resource.data.assignedTo == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','completedAt']);
+    }
+
+    match /workReports/{id} {
+      allow read: if signedIn() && (isAdmin() || resource.data.employeeId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.employeeId == request.auth.uid
+        && request.resource.data.status == 'submitted';
+      allow update: if isAdmin();
+      allow delete: if isSuper();
+    }
+
+    match /teams/{adminId} {
+      allow read: if signedIn() && (request.auth.uid == adminId || isSuper());
+      allow write: if signedIn() && (request.auth.uid == adminId || isSuper());
+    }
+
+    match /deployments/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /auditLogs/{id} {
+      allow read: if isSuper();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /webauthnCredentials/{credId} {
+      allow read, write: if false; // Admin SDK only
+    }
+    match /webauthnChallenges/{uid} {
+      allow read, write: if false; // Admin SDK only
+    }
+  }
+}
