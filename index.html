@@ -1,5 +1,39 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Cyber Shield</title></head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Shield</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      window.addEventListener("error", function (event) {
+        var box = document.getElementById("boot-error");
+
+        if (!box) {
+          box = document.createElement("pre");
+          box.id = "boot-error";
+          box.style.cssText =
+            "position:fixed;inset:16px;z-index:99999;background:#1a0b0b;color:#fca5a5;padding:20px;overflow:auto;font:13px/1.5 monospace;border:1px solid #7f1d1d;border-radius:10px;white-space:pre-wrap";
+          document.body.appendChild(box);
+        }
+
+        box.textContent =
+          "Cyber Shield boot error:\n" +
+          (event.message || "Unknown script error") +
+          "\n\n" +
+          (event.filename || "") +
+          ":" +
+          (event.lineno || "");
+      });
+
+      window.addEventListener("unhandledrejection", function (event) {
+        console.error("Unhandled promise rejection:", event.reason);
+      });
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
